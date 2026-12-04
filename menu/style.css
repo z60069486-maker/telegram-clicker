@@ -75,3 +75,83 @@ button span {
     font-size: 16px;
     font-weight: normal;
 }
+
+
+.side-pair {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+/* Кнопка-невидимка: только картинка кликается */
+.img-btn {
+    background: none;        /* убираем фон */
+    border: none;            /* убираем рамку — формы нет */
+    padding: 0;
+    margin: 0;
+    cursor: pointer;         /* курсор «рука» над картинкой */
+    -webkit-tap-highlight-color: transparent; /* нет синей подсветки на телефоне */
+    outline: none;           /* нет рамки при фокусе мышью */
+    line-height: 0;          /* чтобы под картинкой не было лишнего зазора */
+}
+
+/* Сама картинка — её размер ты задаёшь сам */
+.img-btn img {
+    width: 90px;             /* подгони под свой размер */
+    height: auto;            /* сохраняет пропорции */
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+/* Лёгкая реакция при наведении и нажатии */
+.img-btn:hover img {
+    transform: scale(1.07);
+}
+
+.img-btn:active img {
+    transform: scale(0.95);
+}
+
+/* Плавное «дыхание» картинки — оставляем */
+@keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.08); }
+}
+
+/* Золотое сияние по контуру самой PNG */
+@keyframes goldGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 6px rgba(255, 190, 60, 0.5))
+                drop-shadow(0 0 14px rgba(255, 150, 20, 0.3));
+    }
+    50% {
+        filter: drop-shadow(0 0 12px rgba(255, 200, 80, 0.85))
+                drop-shadow(0 0 28px rgba(255, 160, 30, 0.55));
+    }
+}
+
+.img-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    line-height: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    /* Убираем border-radius и box-shadow — круга больше нет */
+}
+
+.img-btn img {
+    width: 90px;
+    height: auto;
+    display: block;
+    animation: breathe 3s ease-in-out infinite,
+               goldGlow 3s ease-in-out infinite;
+    will-change: transform, filter;
+}
+
+/* При наведении дыхание ускоряется, сияние ярче */
+.img-btn:hover img {
+    animation-duration: 1.2s, 1.2s;
+}
